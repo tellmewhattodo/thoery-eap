@@ -86,7 +86,7 @@ Neat的跨平台通用性——同一套文本可被加载到OpenCode、Codex、
 
 作者：[tellmewhattodo](https://github.com/tellmewhattodo)
 
-许可证待定。欢迎联系作者讨论合作。
+[MIT License](LICENSE) © 2026 tellmewhattodo
 
 ---
 
