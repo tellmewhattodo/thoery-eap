@@ -93,12 +93,12 @@ EAP的核心命题可以表述为：
 
 ```mermaid
 flowchart LR
-    subgraph EAP["EAP 核心变量关系"]
+    subgraph EAP[EAP 核心变量关系]
         direction LR
-        E(("E ↑ 显式度"))
-        R(("R ↓ 重建成本"))
-        S(("S ↑ 稳定性"))
-        V["V 功能价值 ↑"]
+        E((E ↑ 显式度))
+        R((R ↓ 重建成本))
+        S((S ↑ 稳定性))
+        V[V 功能价值 ↑]
         E -->|编码更多结构| R
         E -->|减少外部依赖| S
         R --> V
@@ -284,15 +284,13 @@ Neat的本质是一套Agent注入提示词。它被加载到LLM中后，利用LL
 
 ```mermaid
 flowchart TB
-    U[\"用户：模糊意图\"] -->|"初始输入"| L
-    L["🤖 LLM + Neat"] -->|"结构性质问"| U
-    L -->|"目标？约束？验收标准？"| Q
+    U(用户：模糊意图) -->|初始输入| L
+    L[LLM + Neat] -->|结构性质问| U
+    L -->|目标? 约束?| Q(验收标准?)
     Q --> U
-    L --> S["✅ 结构化输出\n高 E · 低 R · 高 S"]
-    style U fill:#FFF3E0,stroke:#FF6D00
+    L --> S{结构化输出<br/>高E · 低R · 高S}
     style L fill:#1A237E,color:#fff
-    style S fill:#43A047,color:#fff
-    style Q fill:#F5F7FA,stroke:#90A4AE
+    style S fill:#43A047,color:#fff,stroke:#43A047
 ```
 
 传统的提示词工程是单向的：用户写一段提示词，LLM执行。Neat则创造了一个反向回路：LLM加载Neat后，不再是被动地接收用户的输入，而是主动地对用户的输入进行结构性质问——你的目标是什么？你的约束条件是什么？你的验收标准是什么？哪些已经确定，哪些还是开放问题？这些质问迫使用户将脑中那些依赖共享上下文才能传递的隐式抽象（Implicit Abstraction），逐一转化为外部系统可重建的显式抽象（Explicit Abstraction）。
@@ -335,15 +333,15 @@ EAP理论的价值不在于它告诉我们"语言学重要"——这我们早就
 
 ```mermaid
 flowchart LR
-    subgraph 贬值["贬值的能力"]
-        C1["💻 编码能力"] --> D1["❌ 边际收益递减"]
-        C2["📖 快速读代码"] --> D2
-        C3["🔍 问题发现直觉"] --> D2
+    subgraph 贬值[贬值的能力]
+        C1[💻 编码能力] --> D1[❌ 边际收益递减]
+        C2[📖 快速读代码] --> D2
+        C3[🔍 问题发现直觉] --> D2
     end
-    subgraph 升值["升值的能力"]
-        A1["🧠 抽象层次设计"] --> U1["✅ 边际收益递增"]
-        A2["📐 显式约束构建"] --> U1
-        A3["🔗 多层分解能力"] --> U1
+    subgraph 升值[升值的能力]
+        A1[🧠 抽象层次设计] --> U1[✅ 边际收益递增]
+        A2[📐 显式约束构建] --> U1
+        A3[🔗 多层分解能力] --> U1
     end
     style 贬值 fill:#FFF3E0,stroke:#FF6D00
     style 升值 fill:#F1F8E9,stroke:#43A047
@@ -387,10 +385,10 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    T["思维 T\nI(T)"] -->|"外部化"| E_expr["表达 I'(T)\nE = I'/I"]
-    E_expr -->|"LLM 重建"| I_rec["可重建信息\nI_recover(E)"]
-    I_rec --> V["功能价值 V\nV ∝ I_recover"]
-    T -.->|"缺失信息\nI(T) - I'(T)"| R["R = c · (I - I')\n重建成本 ↑"]
+    T[思维 T<br/>I(T)] -->|外部化| E_expr[表达 I'(T)<br/>E = I' / I]
+    E_expr -->|LLM 重建| I_rec[可重建信息<br/>I_recover(E)]
+    I_rec --> V[功能价值 V<br/>V ∝ I_recover]
+    T -.->|缺失信息<br/>I(T) - I'(T)| R[R 重建成本 ↑<br/>R = c · (I - I')]
     style T fill:#1A237E,color:#fff
     style E_expr fill:#7C4DFF,color:#fff
     style I_rec fill:#43A047,color:#fff
