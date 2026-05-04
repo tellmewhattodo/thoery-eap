@@ -1,120 +1,93 @@
-# Explicit Abstraction Principle (EAP)
-## Theory and Practice in the Age of LLMs
+# 显式抽象原则（EAP）
+## LLM时代的思维价值与外部可重建性
 
-> **EAP** is a theoretical framework about how thought gains functional value in LLM-dominated cognitive environments.
+> 作者：[tellmewhattodo](https://github.com/tellmewhattodo)
 >
-> **Core proposition**: The functional value of thought is proportional to its external reconstructability.
+> **EAP** 是一个关于"思维在LLM主导的认知环境中如何获得功能价值"的理论框架。
 >
-> **In practice**: EAP provides a systematic methodology for designing work systems — from pipeline architecture, to confidence quantification, to meta-analysis, to knowledge accumulation.
+> **核心命题**：思维的功能价值，与其外部可重建性成正比。
 
-This repository contains the complete EAP theory, its practical implementations, real-world case studies, and supporting materials for publication and collaboration.
+本仓库包含EAP的完整理论、实践实现、案例参考和发布材料。
 
 ---
 
-## Repository Structure
+## 仓库结构
 
 ```
 theory-eap/
 ├── paper/
-│   └── eap-explicit-abstraction-principle.md   # Complete paper (898 lines, ~100K chars)
+│   └── eap-explicit-abstraction-principle.md   # 完整论文（6章，428行）
 ├── references/
-│   ├── eap-theory-framework.md                  # Formal theory framework (4K)
-│   └── eap-abstract.md                          # English abstract (1.8K)
+│   ├── eap-theory-framework.md                  # 形式化理论框架
+│   └── eap-abstract.md                          # 英文摘要
 ├── practice/
-│   ├── opencode-skill/                          # Runnable EAP skill (OpenCode format)
-│   │   ├── SKILL.md                             # Skill definition with behavior injection
+│   ├── opencode-skill/                          # 可运行的EAP skill
+│   │   ├── SKILL.md                             # Skill定义（12.2K）
 │   │   └── references/
 │   └── case-studies/
-│       └── case-neat.md                         # Neat methodology
-├── README.md                                    # This file
+│       └── neat-skill.md                        # Neat方法论参考
+├── README.md                                    # 中文版（本文件）
+└── README.en.md                                 # 英文版
 ```
 
 ---
 
-## The Paper
+## 论文概要
 
-The main paper `paper/eap-explicit-abstraction-principle.md` covers:
+主论文 `paper/eap-explicit-abstraction-principle.md` 共6章：
 
-| Chapter | Title | Key Content |
-|---------|-------|-------------|
-| 1 | Introduction | Infinite layers of pre-abstraction; definition of abstraction |
-| 2 | EAP Framework | Core proposition, 3 definitions (E/R/S), EAP principle, linguistic corollary |
-| 3 | Language as Interface | English grammar constraints, vocabulary correspondence, English-Chinese hybrid |
-| 4 | Case Studies | Neat methodology |
-| 5 | Theoretical Implications | Paradigm shift, cost depreciation, new capability definition |
-| 6 | Logical Proof | Information-theoretic formalization of EAP |
+| 章 | 标题 | 核心内容 |
+|----|------|---------|
+| 1 | 引言 | 前置抽象的无穷性；抽象的定义 |
+| 2 | EAP理论框架 | 核心命题、三个关键定义（E/R/S）、EAP原则、语言学推论 |
+| 3 | 语言作为接口 | 英文语法结构约束、词汇对应辨析、英式中文 |
+| 4 | 实证案例 | Neat方法论 |
+| 5 | 理论推论 | 范式转移、成本贬值、新能力定义 |
+| 6 | 逻辑证明 | EAP的信息论形式化 |
 
-> Written in "English-Chinese" (英式中文) style — Chinese syntax with English explicitness preferences. All key concepts carry parallel English definitions for precision.
-
----
-
-## Key Concepts
-
-### Core Proposition
-
-> **The functional value of thought is proportional to its external reconstructability.**
->
-> *思维的功能价值，与其外部可重建性成正比。*
-
-In an LLM-dominated cognitive environment, thought that cannot be externalized — cannot be received, processed, and executed by an external system — has zero functional value. This shift redefines cognition from "internal process" to "external structure generation."
-
-### Three Core Variables
-
-| Variable | Meaning | Low | High |
-|----------|---------|-----|------|
-| **E** (Explicitness Degree, 显式度) | How much structure is externally encoded | Relies on implicit context | Variables explicit, relations encoded |
-| **R** (Reconstruction Cost, 重建成本) | Cost to recover full meaning externally | Requires extensive guessing | Directly parseable and executable |
-| **S** (Stability, 稳定性) | Consistency across different reconstructors | Ten people, ten interpretations | All receivers reconstruct the same structure |
-
-**EAP Principle**: V ∝ I_recover(E) — functional value is maximized as E↑, R↓, and S↑.
-
-### Definition of Abstraction
-
-> "Abstraction" is not vagueness or philosophical contemplation. It is **the link in an information-processing chain where a small set of constraints drives a large amount of LLM work** — as a verb, the act of constructing those few constraints; as a noun, the result of that construction.
-
-This definition follows Hayek's approach in *The Constitution of Liberty*: reclaiming a word overloaded by daily usage and grounding it for theoretical discussion.
+> 写作风格为"英式中文"——中文语法框架内嵌入英文的显式化倾向。所有关键概念均附带英文平行定义。
 
 ---
 
-## Case Studies
+## 核心变量
 
-### 1. Neat Methodology (Section 4.1)
+| 变量 | 含义 | 低值 | 高值 |
+|------|------|------|------|
+| **E**（显式度） | 多少结构被外部编码 | 依赖隐含上下文 | 变量明确，关系编码 |
+| **R**（重建成本） | 恢复完整意义所需代价 | 需要大量猜测补全 | 可直接解析执行 |
+| **S**（稳定性） | 不同系统重建的一致程度 | 十个人十种理解 | 所有接收者重建相同结构 |
 
-A reverse-constraint mechanism: when Neat is loaded into an LLM, it actively questions the user's input, forcing implicit abstractions to become explicit. The user's E-value rises not through their own effort but through the LLM's structured interrogation.
-
----
-
-## OpenCode Skill
-
-The `practice/opencode-skill/` directory contains a runnable skill that injects EAP theory into AI agent behavior:
-
-| Feature | Description |
-|---------|-------------|
-| **Trigger signals** | 10 patterns of low-explicitness input (missing variables, implicit assumptions, ambiguous vocabulary, etc.) |
-| **5-step guide** | Diagnose E/R/S → Identify missing elements → Structured questioning → English-Chinese rewriting → Level completeness check |
-| **Abstraction chain** | 5 levels from requirement (why) to implementation (how) |
-| **Dialog examples** | 3 full examples: fuzzy requirement, ambiguous vocabulary, level jumping |
-
-The skill is in OpenCode format and can be loaded into any OpenCode-compatible agent (OpenCode, Codex, Claude Code, etc.).
+**EAP原则**：功能价值随 E↑、R↓、S↑ 而最大化。
 
 ---
 
-## License
+## 实践
 
-TBD — Contact the author for collaboration inquiries.
+### Neat方法论
+
+Neat是一种反向约束机制：当Neat注入LLM后，LLM主动对用户输入进行结构性质问，迫使隐式抽象转化为显式抽象。用户的E值不是通过自身努力提升的，而是通过LLM的结构性质问实现的。
+
+Neat的跨平台通用性——同一套文本可被加载到OpenCode、Codex、Claude Code等不同LLM系统上并产生相同的行为改变——正是EAP理论所预测的：当一段文本的E值足够高、R值足够低、S值足够高时，不同的LLM系统都能从同一份文本中恢复出相同的结构和行为约束。
+
+### OpenCode Skill
+
+`practice/opencode-skill/` 包含一个可运行的EAP skill，将EAP理论注入AI Agent行为：
+
+| 特性 | 说明 |
+|------|------|
+| **触发信号** | 10种低显式度输入模式 |
+| **5步引导** | 诊断→识别→结构性质问→改写→层级检查 |
+| **抽象链** | 从需求层到实现层的5级递进 |
+| **对话示例** | 3个完整示例 |
 
 ---
 
-## Author
+## 许可
 
-Part of the AI Impact Analysis project series. For questions or collaboration, open an issue or contact via GitHub.
+作者：[tellmewhattodo](https://github.com/tellmewhattodo)
 
-### Repository
-
-`git@github.com:tellmewhattodo/thoery-eap.git`
+许可证待定。欢迎联系作者讨论合作。
 
 ---
 
-## Related
-
-- [中文版 README](README.zh.md)
+[English Version →](README.en.md)

@@ -1,6 +1,7 @@
 ---
 name: eap
 description: EAP(Explicit Abstraction Principle) 显式抽象原则 — 当用户表达显式度不足、隐式假设过多、表述难以被外部系统重建时加载。将 EAP 理论注入 Agent 行为，引导用户将隐式抽象转化为高显式度、低重建成本、高稳定性的结构化表达，提升人机协作质量。
+author: tellmewhattodo
 ---
 
 # EAP — Explicit Abstraction Principle

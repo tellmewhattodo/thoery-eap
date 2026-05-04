@@ -1,6 +1,8 @@
 # Explicit Abstraction Principle (EAP)
 ## On the Externalizability of Thought in the Age of LLMs
 
+> Author: [tellmewhattodo](https://github.com/tellmewhattodo)
+
 > **摘要：** 我们提出一个"大语言模型时代显式抽象"的理论框架，认为人类思维的功能价值日益取决于其能否被外部化为结构化的、机器可解析的表达。核心命题是：思维的功能价值与其外部可重建性成正比。我们区分显式抽象与隐式抽象两种模式，定义三个核心变量——显式度(E)、重建成本(R)、稳定性(S)，并提出EAP原则：在LLM主导的认知环境中，E↑、R↓、S↑时，思维的功能价值趋于最大化。语言不是决定因素，而是调制默认外部化策略的接口。
 
 ---
