@@ -9,6 +9,18 @@
 
 This repository contains the complete EAP theory, practical implementations, case references, and publication materials.
 
+```mermaid
+flowchart TB
+    P["Core Proposition"] --> S["Thought Value\n∝ External Reconstructability"]
+    S --> V1["E ↑ Explicitness"]
+    S --> V2["R ↓ Reconstruction Cost"]
+    S --> V3["S ↑ Stability"]
+    V1 & V2 & V3 --> M["Maximized Functional Value"]
+    style P fill:#1A237E,color:#fff
+    style S fill:#7C4DFF,color:#fff
+    style M fill:#43A047,color:#fff
+```
+
 ---
 
 ## Repository Structure

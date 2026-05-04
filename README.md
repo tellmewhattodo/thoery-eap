@@ -9,6 +9,18 @@
 
 本仓库包含EAP的完整理论、实践实现、案例参考和发布材料。
 
+```mermaid
+flowchart TB
+    P["核心命题"] --> S["思维的功能价值\n∝ 外部可重建性"]
+    S --> V1["E ↑ 显式度"]
+    S --> V2["R ↓ 重建成本"]
+    S --> V3["S ↑ 稳定性"]
+    V1 & V2 & V3 --> M["功能价值最大化"]
+    style P fill:#1A237E,color:#fff
+    style S fill:#7C4DFF,color:#fff
+    style M fill:#43A047,color:#fff
+```
+
 ---
 
 ## 仓库结构

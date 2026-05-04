@@ -91,6 +91,25 @@ EAP的核心命题可以表述为：
 
 这三个变量构成了EAP原则的操作基础。在LLM主导的认知环境中，思维的功能价值将随着E的上升、R的下降、S的上升而趋于最大化。
 
+```mermaid
+flowchart LR
+    subgraph EAP["EAP 核心变量关系"]
+        direction LR
+        E(("E ↑ 显式度"))
+        R(("R ↓ 重建成本"))
+        S(("S ↑ 稳定性"))
+        V["V 功能价值 ↑"]
+        E -->|编码更多结构| R
+        E -->|减少外部依赖| S
+        R --> V
+        S --> V
+    end
+    style E fill:#1A237E,color:#fff
+    style R fill:#7C4DFF,color:#fff
+    style S fill:#43A047,color:#fff
+    style V fill:#FF6D00,color:#fff
+```
+
 ### 2.5 EAP原则：E↑、R↓、S↑
 
 基于前述定义和变量，我们可以正式表述EAP原则：
@@ -263,6 +282,19 @@ EAP的核心命题告诉我们，思维的功能价值取决于其外部可重�
 
 Neat的本质是一套Agent注入提示词。它被加载到LLM中后，利用LLM的主动性，反向约束用户的输入内容，使用户的表达逐步符合EAP的要求。
 
+```mermaid
+flowchart TB
+    U[\"用户：模糊意图\"] -->|"初始输入"| L
+    L["🤖 LLM + Neat"] -->|"结构性质问"| U
+    L -->|"目标？约束？验收标准？"| Q
+    Q --> U
+    L --> S["✅ 结构化输出\n高 E · 低 R · 高 S"]
+    style U fill:#FFF3E0,stroke:#FF6D00
+    style L fill:#1A237E,color:#fff
+    style S fill:#43A047,color:#fff
+    style Q fill:#F5F7FA,stroke:#90A4AE
+```
+
 传统的提示词工程是单向的：用户写一段提示词，LLM执行。Neat则创造了一个反向回路：LLM加载Neat后，不再是被动地接收用户的输入，而是主动地对用户的输入进行结构性质问——你的目标是什么？你的约束条件是什么？你的验收标准是什么？哪些已经确定，哪些还是开放问题？这些质问迫使用户将脑中那些依赖共享上下文才能传递的隐式抽象（Implicit Abstraction），逐一转化为外部系统可重建的显式抽象（Explicit Abstraction）。
 
 从EAP理论的角度看，Neat的运作机制可以这样理解：用户在与Neat-LLM交互的过程中，其输入的E值（显式度）在不断提升——不是因为用户突然变得更善于表达，而是因为LLM通过持续的结构性质问，替用户完成了隐式到显式的转化工作。用户说"我想做一个登录功能"，Neat-LLM会追问："用什么方式登录？手机号还是邮箱？验证码过期时间是多少？每个号码每小时能发几次？"——这些追问的本质，是将用户脑中那些"我和同事共事多年就能猜到"的隐式结构，强制外化为文档中的显式结构。
@@ -301,6 +333,25 @@ EAP理论的价值不在于它告诉我们"语言学重要"——这我们早就
 
 以上讨论如果不落地到具体的成本变化上，可能给人以"高深的无意义理论"的印象。但EAP理论的地基性正体现在这里：它解释了LLM时代哪些成本被系统性地降低了，哪些经验因此变得不再必要。
 
+```mermaid
+flowchart LR
+    subgraph 贬值["贬值的能力"]
+        C1["💻 编码能力"] --> D1["❌ 边际收益递减"]
+        C2["📖 快速读代码"] --> D2
+        C3["🔍 问题发现直觉"] --> D2
+    end
+    subgraph 升值["升值的能力"]
+        A1["🧠 抽象层次设计"] --> U1["✅ 边际收益递增"]
+        A2["📐 显式约束构建"] --> U1
+        A3["🔗 多层分解能力"] --> U1
+    end
+    style 贬值 fill:#FFF3E0,stroke:#FF6D00
+    style 升值 fill:#F1F8E9,stroke:#43A047
+    style D1 fill:#FF6D00,color:#fff
+    style D2 fill:#FF6D00,color:#fff
+    style U1 fill:#43A047,color:#fff
+```
+
 以Neat方法论为例，一个开发者在使用Neat引导的需求对齐过程中，其传统模式下所需的多项成本正在被系统性地削弱：
 
 | 成本类型 | 传统模式 | LLM+EAP模式 | 经验贬值 |
@@ -333,6 +384,19 @@ EAP理论的价值不在于它告诉我们"语言学重要"——这我们早就
 ## 6. EAP的逻辑证明
 
 > 本章尝试用信息论的基本概念，对EAP的核心命题进行形式化证明。证明本身不依赖任何未经定义的术语，读者可将其视为EAP理论的自洽性检验。
+
+```mermaid
+flowchart LR
+    T["思维 T\nI(T)"] -->|"外部化"| E_expr["表达 I'(T)\nE = I'/I"]
+    E_expr -->|"LLM 重建"| I_rec["可重建信息\nI_recover(E)"]
+    I_rec --> V["功能价值 V\nV ∝ I_recover"]
+    T -.->|"缺失信息\nI(T) - I'(T)"| R["R = c · (I - I')\n重建成本 ↑"]
+    style T fill:#1A237E,color:#fff
+    style E_expr fill:#7C4DFF,color:#fff
+    style I_rec fill:#43A047,color:#fff
+    style V fill:#FF6D00,color:#fff
+    style R fill:#FF6D00,color:#fff
+```
 
 ---
 
