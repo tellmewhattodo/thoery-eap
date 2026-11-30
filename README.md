@@ -28,7 +28,8 @@ flowchart TB
 ```
 theory-eap/
 ├── paper/
-│   └── eap-explicit-abstraction-principle.md   # 完整论文（6章，428行）
+│   ├── eap-explicit-abstraction-principle.md   # 完整论文（中文，6章）
+│   └── eap-explicit-abstraction-principle.en.md # 英文版全文（同章序，逐节对译）
 ├── references/
 │   ├── eap-theory-framework.md                  # 形式化理论框架
 │   └── eap-abstract.md                          # 英文摘要

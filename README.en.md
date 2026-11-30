@@ -28,7 +28,8 @@ flowchart TB
 ```
 theory-eap/
 ├── paper/
-│   └── eap-explicit-abstraction-principle.md   # Full paper (428 lines, 6 chapters)
+│   ├── eap-explicit-abstraction-principle.md    # Full paper (Chinese, 6 chapters)
+│   └── eap-explicit-abstraction-principle.en.md # Full paper (English, same chapter order)
 ├── references/
 │   ├── eap-theory-framework.md                  # Formal theory framework
 │   └── eap-abstract.md                          # English abstract
